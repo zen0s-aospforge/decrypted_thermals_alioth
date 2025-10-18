@@ -1,0 +1,121 @@
+[BAT_SOC]
+algo_type	simulated
+path	/sys/class/power_supply/battery/capacity
+polling	10000
+
+[VIRTUAL-SENSOR0]
+algo_type	Virtual
+sensors	quiet_therm	cpu_therm	battery	wifi_therm	pa_therm0	pa_therm1	charger_therm0
+weight	362	229	108	-111	-224	734	-159
+polling	1000
+weight_sum	1000
+compensation	2169
+
+[ULTRACOOL-SS-CPU4]
+algo_type	ss
+sensor	VIRTUAL-SENSOR0
+device	cpu4
+polling	500
+trig	28000	30000	32000	33000	34000	35000
+clr	26000	28000	30000	31000	32000	33000
+target	1478400	1286400	1152000	960000	806400	710400
+
+[ULTRACOOL-SS-CPU7]
+algo_type	ss
+sensor	VIRTUAL-SENSOR0
+device	cpu7
+polling	500
+trig	28000	30000	32000	33000	34000	35000
+clr	26000	28000	30000	31000	32000	33000
+target	1766400	1478400	1190400	998400	883200	768000
+
+[ULTRACOOL-MONITOR-BAT]
+algo_type	monitor
+sensor	VIRTUAL-SENSOR0
+device	battery
+polling	2000
+trig	43000	44000	45000	46000	47000	48000
+clr	41000	43000	44000	45000	46000	47000
+target	300	400	500	600	700	800
+
+[ULTRACOOL-MONITOR-TEMP_STATE]
+algo_type	monitor
+sensor	VIRTUAL-SENSOR0
+device	temp_state
+polling	1000
+trig	32000	33500	35000
+clr	30000	32000	33000
+target	10100000	10100004	12400001
+
+[ULTRACOOL-MONITOR-CCC]
+algo_type	monitor
+sensor	VIRTUAL-SENSOR0
+device	hotplug_cpu4+hotplug_cpu5+hotplug_cpu6+hotplug_cpu7
+polling	1000
+trig	34000
+clr	32000
+target	1+1+1+1
+
+[ULTRACOOL-MONITOR-BOOST_LIMIT]
+algo_type	monitor
+sensor	VIRTUAL-SENSOR0
+device	boost_limit
+polling	1000
+trig	32000
+clr	30000
+target	1
+
+[ULTRACOOL-MONITOR-BCL]
+algo_type	monitor
+sensor	BAT_SOC
+device	cpu4+hotplug_cpu5+hotplug_cpu6
+polling	2000
+trig	15
+clr	18
+target	960000+1+1
+reverse	1
+
+[ULTRACOOL-MONITOR-GPU]
+algo_type	monitor
+sensor	VIRTUAL-SENSOR0
+device	gpu
+polling	1000
+trig	31000	33000	34000
+clr	29000	31000	32000
+target	0	0	1
+
+[ULTRACOOL-MONITOR-HBM]
+algo_type	monitor
+sensor	VIRTUAL-SENSOR0
+device	thermal_hbm_disabled
+polling	1000
+trig	32000
+clr	30000
+target	1
+
+[ULTRACOOL-MONITOR-BACKLIGHT]
+algo_type	monitor
+sensor	VIRTUAL-SENSOR0
+device	backlight-clone
+polling	1000
+trig	30000	31000	32000	33000	34000	35000
+clr	28000	30000	31000	32000	33000	34000
+target	1024	1536	2048	2560	3072	3584
+
+[ULTRACOOL-MONITOR-MODEM-UL]
+algo_type	monitor
+sensor	VIRTUAL-SENSOR0
+device	modem_ul
+polling	1000
+trig	32000
+clr	30000
+target	1
+
+[ULTRACOOL-MONITOR-MODEM-DL]
+algo_type	monitor
+sensor	VIRTUAL-SENSOR0
+device	modem_dl
+polling	1000
+trig	32000
+clr	30000
+target	1
